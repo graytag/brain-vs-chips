@@ -1048,8 +1048,8 @@ function go(n){
   Auto.schedule();
 }
 const next = () => go(cur+1), prev = () => go(cur-1);
-/* auto-advance: A toggles, [ ] change the interval, ?auto=5 in the URL starts it */
-const Auto = { on:false, sec:5, t:null,
+/* auto-advance: on by default every 12 s; A toggles, [ ] change the interval, ?auto=N sets it, ?auto=0 starts with it off */
+const Auto = { on:true, sec:12, t:null,
   schedule(){ clearTimeout(this.t); ui.auto(); if (!this.on || cur<0) return;
     const ms = Math.max(this.sec, +(slides[cur].dataset.min||0)) * 1000;
     this.t = setTimeout(() => go(cur+1 < slides.length ? cur+1 : 0), ms); },
@@ -1059,7 +1059,7 @@ function begin(){ if (started) return; started = true; t0 = Date.now();
   document.getElementById('start').classList.add('hide'); Music.start();
   try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}
   const q = new URLSearchParams(location.search);
-  if (q.has('auto')) { Auto.on = true; Auto.sec = Math.min(60, Math.max(3, +q.get('auto') || 5)); }
+  if (q.has('auto')) { const v = +q.get('auto'); if (v === 0) Auto.on = false; else if (v) Auto.sec = Math.min(60, Math.max(3, v)); }
   const h = parseInt(location.hash.slice(1)); go(isNaN(h) ? 0 : h-1); }
 
 function onKey(e){
