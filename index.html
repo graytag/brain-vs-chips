@@ -94,6 +94,8 @@ p.lead{font-size:34px;line-height:1.45;color:#cfd6e4;font-weight:300;max-width:1
 /* ---------- HUD ---------- */
 #hud{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.05);z-index:5}
 #bar{height:100%;width:0;background:linear-gradient(90deg,var(--brain),var(--chip));transition:width .8s ease}
+#auto{position:fixed;right:150px;bottom:18px;font-size:13px;letter-spacing:.2em;color:var(--chip);z-index:5;opacity:0;transition:opacity .4s}
+#auto.on{opacity:.75}
 #pageno{position:fixed;right:28px;bottom:18px;font-size:15px;color:var(--dim);letter-spacing:.2em;z-index:5;font-variant-numeric:tabular-nums}
 #music{position:fixed;left:24px;bottom:16px;z-index:5;display:flex;gap:3px;align-items:flex-end;height:16px;opacity:.6;cursor:pointer}
 #music i{width:3px;background:var(--mute);height:4px;border-radius:2px;transition:height .3s}
@@ -513,7 +515,7 @@ svg text{font-family:inherit}
 </section>
 
 <!-- 11 -->
-<section class="slide" data-bg="mix" data-on="speed">
+<section class="slide" data-bg="mix" data-on="speed" data-min="9">
   <div class="kicker r">Акт 4 · Раунд 2</div>
   <h2 class="r" style="--d:1">Скорость: одна секунда</h2>
   <div class="speed">
@@ -854,6 +856,7 @@ svg text{font-family:inherit}
 
 <div id="hud"><div id="bar"></div></div>
 <div id="pageno"></div>
+<div id="auto"></div>
 <div id="music" title="Музыка (M)"><i></i><i></i><i></i><i></i></div>
 <div id="toast"></div>
 
@@ -862,7 +865,7 @@ svg text{font-family:inherit}
   <div class="t">Brain <span style="color:var(--mute)">versus</span> Chips</div>
   <div class="play"></div>
   <div class="keys">
-    <b>→</b><b>Пробел</b><b>клик</b> далее &nbsp;·&nbsp; <b>←</b> назад &nbsp;·&nbsp; <b>F</b> полный экран &nbsp;·&nbsp; <b>M</b> музыка &nbsp;·&nbsp; <b>+</b><b>−</b> громкость &nbsp;·&nbsp; <b>P</b> пульт ведущего
+    <b>→</b><b>Пробел</b><b>клик</b> далее &nbsp;·&nbsp; <b>←</b> назад &nbsp;·&nbsp; <b>F</b> полный экран &nbsp;·&nbsp; <b>M</b> музыка &nbsp;·&nbsp; <b>+</b><b>−</b> громкость &nbsp;·&nbsp; <b>P</b> пульт ведущего<br><b>A</b> автопоказ &nbsp;·&nbsp; <b>[</b><b>]</b> быстрее / медленнее
   </div>
 </div>
 
@@ -1015,6 +1018,7 @@ let cur = -1, started = false, t0 = null;
 const timers = [];
 const ui = {
   music(){ document.getElementById('music').classList.toggle('on', Music.on); },
+  auto(){ const a = document.getElementById("auto"); a.classList.toggle("on", Auto.on); a.textContent = "АВТО · " + Auto.sec + " С"; },
   toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(ui._t); ui._t = setTimeout(()=>t.classList.remove('show'), 1400); }
 };
 function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
@@ -1041,11 +1045,21 @@ function go(n){
   document.getElementById('pageno').textContent = String(n+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
   history.replaceState(null, '', '#' + (n+1));
   Presenter.update();
+  Auto.schedule();
 }
 const next = () => go(cur+1), prev = () => go(cur-1);
+/* auto-advance: A toggles, [ ] change the interval, ?auto=5 in the URL starts it */
+const Auto = { on:false, sec:5, t:null,
+  schedule(){ clearTimeout(this.t); ui.auto(); if (!this.on || cur<0) return;
+    const ms = Math.max(this.sec, +(slides[cur].dataset.min||0)) * 1000;
+    this.t = setTimeout(() => go(cur+1 < slides.length ? cur+1 : 0), ms); },
+  toggle(){ this.on = !this.on; ui.toast(this.on ? `Автопоказ: каждые ${this.sec} с` : 'Автопоказ выключен'); this.schedule(); },
+  step(d){ this.sec = Math.min(60, Math.max(3, this.sec+d)); ui.toast(`Автопоказ: каждые ${this.sec} с`); this.schedule(); } };
 function begin(){ if (started) return; started = true; t0 = Date.now();
   document.getElementById('start').classList.add('hide'); Music.start();
   try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}
+  const q = new URLSearchParams(location.search);
+  if (q.has('auto')) { Auto.on = true; Auto.sec = Math.min(60, Math.max(3, +q.get('auto') || 5)); }
   const h = parseInt(location.hash.slice(1)); go(isNaN(h) ? 0 : h-1); }
 
 function onKey(e){
@@ -1059,6 +1073,9 @@ function onKey(e){
     case 'Equal': case 'NumpadAdd': Music.volume(+0.1); break;
     case 'Minus': case 'NumpadSubtract': Music.volume(-0.1); break;
     case 'KeyP': Presenter.open(); break;
+    case 'KeyA': Auto.toggle(); break;
+    case 'BracketLeft': Auto.step(-1); break;
+    case 'BracketRight': Auto.step(+1); break;
   }
 }
 addEventListener('keydown', onKey);
