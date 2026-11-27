@@ -243,6 +243,44 @@ svg text{font-family:inherit}
 .sources li{font-size:23px;color:#c3cad8;margin:12px 0;line-height:1.4}
 .sources li span{color:var(--mute)}
 .notes{display:none}
+/* ---------- act 6 ---------- */
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:20%}
+@property --sy{syntax:'<percentage>';inherits:false;initial-value:40%}
+.trange{position:relative;height:60px;margin-top:110px}
+.tr-bar{position:absolute;left:0;right:0;top:20px;height:20px;border-radius:10px;background:linear-gradient(90deg,#1b2a5a,#3b4fa0 22%,#7a5bb0 40%,#d86a4d 62%,#ffb14d 80%,#fff1a8)}
+.tr-win{position:absolute;left:29.6%;width:1.8%;top:4px;height:52px;background:var(--brain);border-radius:4px;box-shadow:0 0 30px 10px rgba(255,120,170,.7);transform:scaleY(0);transition:transform .8s}
+.active .tr-win{transform:none;transition-delay:1.6s}
+.tr-mk{position:absolute;top:44px;transform:translateX(-50%);text-align:center;font-size:20px;color:var(--mute);white-space:nowrap;line-height:1.35}
+.tr-mk i{display:block;width:1px;height:18px;background:var(--mute);margin:0 auto 6px}
+.tr-mk.up{top:auto;bottom:44px;display:flex;flex-direction:column-reverse;font-size:24px}
+.tr-mk.up i{margin:6px auto 0;background:var(--brain)}
+.pills6{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.pills6 span{padding:10px 24px;border-radius:999px;font-size:24px;color:var(--brain);border:1px solid rgba(255,143,179,.4);background:rgba(255,143,179,.08)}
+.slots{display:flex;gap:22px;justify-content:center}
+.slot{width:110px;height:110px;border-radius:18px;border:2px solid var(--brain);display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;background:rgba(255,143,179,.18);box-shadow:0 0 30px rgba(255,120,170,.35);opacity:0;transform:scale(.6);transition:opacity .6s, transform .6s}
+.active .slot{opacity:1;transform:none;transition-delay:calc(.9s + var(--i) * .2s)}
+.lost{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:34px auto 0;max-width:620px}
+.lost span{width:56px;height:56px;border-radius:12px;border:1px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:22px;animation:drift 4s ease-in-out infinite}
+.lost span:nth-child(odd){animation-delay:-2s}
+.lost span:nth-child(3n){animation-delay:-1s}
+@keyframes drift{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:.85;transform:translateY(-8px)}}
+.biasl div{font-size:34px;font-weight:300;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.biasl div:before{content:"•  ";color:var(--brain)}
+.tools{display:flex;justify-content:space-between;position:relative;margin-top:70px}
+.tools:before{content:"";position:absolute;left:5%;right:5%;top:22px;height:2px;background:linear-gradient(90deg,var(--brain),var(--chip))}
+.tool{text-align:center;width:230px;position:relative}
+.tool i{display:block;width:46px;height:46px;border-radius:50%;margin:0 auto 20px;background:var(--bg);border:3px solid var(--gold);box-shadow:0 0 24px rgba(255,210,122,.4)}
+.tool b{font-size:28px;font-weight:400}
+.spot{position:relative;height:470px;margin-top:10px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.spot-net{position:absolute;inset:0}
+.spot-mask{position:absolute;inset:0;background:radial-gradient(circle at var(--sx) var(--sy), transparent 0, transparent 110px, rgba(4,5,10,.92) 175px);animation:spotmove 16s ease-in-out infinite}
+@keyframes spotmove{0%{--sx:15%;--sy:35%}25%{--sx:42%;--sy:70%}50%{--sx:78%;--sy:30%}75%{--sx:58%;--sy:58%}100%{--sx:15%;--sy:35%}}
+.spot-lbl{position:absolute;left:26px;bottom:18px;font-size:20px;color:var(--mute)}
+.carriers{display:flex;justify-content:space-between;margin-top:60px;position:relative}
+.carriers:before{content:"";position:absolute;left:6%;right:6%;top:40px;height:3px;background:linear-gradient(90deg,#ff8fb3,#6fd8ff)}
+.car{text-align:center;width:270px;position:relative}
+.car i{display:block;width:80px;height:80px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle,#fff,var(--c) 45%,rgba(0,0,0,0) 72%);box-shadow:0 0 40px var(--c)}
+.car b{font-size:30px;font-weight:400}
 </style>
 </head>
 <body>
@@ -617,26 +655,182 @@ svg text{font-family:inherit}
       <div class="small" style="margin-top:18px">→ преимущества <b>физические</b>: электроны против ионов, нанометры против микрометров</div></div>
   </div>
   <p class="lead r gg" style="--d:4;margin-top:44px;font-size:36px;font-weight:400">Побеждает тот, чьи ограничения — инженерные, а не фундаментальные.</p>
-  <aside class="notes">Было бы нечестно сказать, что игра закончена. Ребёнок узнаёт кошку по трём примерам, а мозг работает на мощности лампочки. Но все эти преимущества — алгоритмические и инженерные. Их можно изучить и перенести на кремний, и наука делает это прямо сейчас. А преимущества кремния — физические: скорость электронов против скорости ионов, нанометры против микрометров. Мозг их не сможет перенять никогда. В долгосрочной гонке выигрывает тот, чьи ограничения инженерные, а не фундаментальные.</aside>
+  <aside class="notes">Было бы нечестно сказать, что игра закончена. Ребёнок узнаёт кошку по трём примерам, а мозг работает на мощности лампочки. Но все эти преимущества — алгоритмические и инженерные. Их можно изучить и перенести на кремний, и наука делает это прямо сейчас. А преимущества кремния — физические: скорость электронов против скорости ионов, нанометры против микрометров. Мозг их не сможет перенять никогда. В долгосрочной гонке выигрывает тот, чьи ограничения инженерные, а не фундаментальные. → «А теперь посмотрим, насколько хрупок сам биологический носитель интеллекта».</aside>
 </section>
 
-<!-- 20 -->
-<section class="slide" data-bg="mix">
-  <div class="kicker r">Финал</div>
-  <h2 class="r" style="--d:1">Управление сложностью</h2>
-  <div style="display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:40px;margin-top:30px">
-    <div class="mult">
-      <div class="r" style="--d:2"><b>× 10 000</b> элементов</div>
-      <div class="r" style="--d:3"><b>× 100 000 000</b> скорость</div>
-      <div class="r" style="--d:4"><b>× 1 000 – 10 000</b> операций в секунду</div>
+<!-- A6.1 -->
+<section class="slide" data-bg="brain">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Человек живёт в <span class="gb">узком окне</span> условий</h2>
+  <div class="r fade" style="--d:2;margin-top:40px">
+    <div class="small" style="letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px">Температуры во Вселенной, К · шкала логарифмическая</div>
+    <div class="trange">
+      <div class="tr-bar"></div>
+      <div class="tr-win"></div>
+      <div class="tr-mk" style="left:5.4%"><i></i><span>2,7 К<br>реликтовое излучение</span></div>
+      <div class="tr-mk up" style="left:30.5%"><i></i><span class="tb">≈ −40…+50 °C<br>здесь живут люди</span></div>
+      <div class="tr-mk" style="left:47%"><i></i><span>5 800 К<br>поверхность Солнца</span></div>
+      <div class="tr-mk" style="left:89.7%"><i></i><span>1,5·10⁷ К<br>ядро Солнца</span></div>
     </div>
-    <div class="cubes" style="margin:0;gap:90px">
-      <div class="r zoom" style="--d:2"><div class="scene"><div class="cube brain" style="--s:140px" data-cube></div></div><div class="glow b" style="width:160px"></div></div>
-      <div class="r zoom" style="--d:3"><div class="scene"><div class="cube chip rev" style="--s:200px" data-cube></div></div><div class="glow c"></div></div>
+    <div class="axis" style="grid-template-columns:0 1fr;margin-top:70px"><div></div><div class="ticks">
+      <span style="left:0%">1</span><span style="left:12.5%">10</span><span style="left:25%">10²</span><span style="left:37.5%">10³</span><span style="left:50%">10⁴</span><span style="left:62.5%">10⁵</span><span style="left:75%">10⁶</span><span style="left:87.5%">10⁷</span><span style="left:100%">10⁸</span></div></div>
+  </div>
+  <div class="pills6 r" style="--d:4">
+    <span>температура</span><span>давление</span><span>состав атмосферы</span><span>радиация</span><span>гравитация</span>
+  </div>
+  <p class="lead r" style="--d:5;margin-top:34px">Шаг за пределы окна — и человек зависит от искусственной среды, которую сам должен строить и поддерживать.</p>
+  <aside class="notes">Хрупкость человека — не только смертность и болезни. Человек — узкоспециализированная система, способная существовать в ничтожном диапазоне условий. Посмотрите на шкалу температур Вселенной: от реликтовых 2,7 кельвина до миллионов градусов в ядре Солнца. Пригодная для нас полоска едва видна. И так же — с давлением, составом атмосферы, радиацией, гравитацией. Шаг за пределы — и мы зависим от искусственной среды, которую сами должны создавать.</aside>
+</section>
+
+<!-- A6.2 -->
+<section class="slide" data-bg="mix">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Космический корабль — <span class="gb">протез биосферы</span></h2>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center">
+    <div class="r zoom" style="--d:2">
+      <svg viewBox="0 0 760 460" width="800">
+        <defs>
+          <radialGradient id="atm"><stop offset="0" stop-color="rgba(120,220,200,.55)"/><stop offset=".7" stop-color="rgba(70,150,230,.25)"/><stop offset="1" stop-color="rgba(70,150,230,0)"/></radialGradient>
+        </defs>
+        <g fill="#fff" opacity=".5"><circle cx="40" cy="40" r="1.5"/><circle cx="700" cy="70" r="1.2"/><circle cx="620" cy="400" r="1.6"/><circle cx="90" cy="380" r="1.2"/><circle cx="380" cy="30" r="1"/><circle cx="730" cy="250" r="1.4"/><circle cx="20" cy="220" r="1"/></g>
+        <rect x="170" y="90" width="420" height="280" rx="140" fill="none" stroke="#6fd8ff" stroke-width="3" opacity=".8"/>
+        <ellipse cx="380" cy="230" rx="190" ry="125" fill="url(#atm)"><animate attributeName="rx" values="185;200;185" dur="5s" repeatCount="indefinite"/><animate attributeName="ry" values="120;132;120" dur="5s" repeatCount="indefinite"/></ellipse>
+        <g fill="#ffd3e0"><circle cx="380" cy="190" r="22"/><path d="M345 285 C345 235 360 220 380 220 C400 220 415 235 415 285 Z"/></g>
+        <g font-size="21" fill="#cfd6e4">
+          <text x="70" y="120">воздух · 21 % O₂</text><text x="600" y="120">давление ≈ 1 атм</text>
+          <text x="40" y="350">температура</text><text x="590" y="350">вода и пища</text>
+          <text x="380" y="430" text-anchor="middle">защита от радиации</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="lead r" style="--d:3;font-size:40px;line-height:1.35">Мы переносим в космос не человека, приспособленного ко Вселенной, а <span class="gb">кусочек Земли</span> в технической оболочке.</p>
+      <p class="lead r" style="--d:4;margin-top:30px;color:var(--mute)">Корабль — не столько транспорт, сколько искусственно сохранённые условия земной жизни.</p>
     </div>
   </div>
-  <p class="r gg" style="--d:6;font-size:52px;font-weight:300;margin-top:70px">Больше элементов → сложнее обработка → сильнее интеллект</p>
-  <aside class="notes">Вернёмся к нашим маковым зёрнам. В левом — полмиллиарда лет эволюции, десятки тысяч нейронов и миллиард событий в секунду. В правом — шестьдесят лет инженерии, сотни миллионов транзисторов и триллионы операций в секунду. Мозг — шедевр энергоэффективности. Но по плотности и скорости вычислений кубический миллиметр кремния уже сегодня впереди на порядки. А вычислительная ёмкость — это сырьё, из которого строится интеллект.</aside>
+  <aside class="notes">Космос показывает эту зависимость нагляднее всего. Человек не способен существовать там сам. Он может лишь взять с собой небольшой фрагмент земной среды, заключённый в техническую оболочку: воздух, давление, температуру, воду, защиту от радиации. Корабль — не столько средство передвижения, сколько протез биосферы. Мы переносим в космос не человека, приспособленного ко Вселенной, а сохранённые условия его земного существования.</aside>
+</section>
+
+<!-- A6.3 -->
+<section class="slide" data-bg="brain">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Когнитивная хрупкость</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:20px">
+    <div class="r fade" style="--d:2">
+      <div class="slots">
+        <div class="slot" style="--i:0">A</div><div class="slot" style="--i:1">B</div><div class="slot" style="--i:2">C</div><div class="slot" style="--i:3">D</div>
+      </div>
+      <div class="lost">
+        <span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span>
+      </div>
+      <div class="small" style="text-align:center;margin-top:24px">в фокусе — ≈ 4 объекта; остальное ускользает</div>
+    </div>
+    <div style="display:grid;gap:22px">
+      <div class="card b r" style="--d:3;padding:24px 30px"><div class="lbl">Обучение</div><div class="val" style="font-size:42px">≈ 20 лет до самостоятельности</div></div>
+      <div class="card b r" style="--d:4;padding:24px 30px"><div class="lbl">Рабочая память</div><div class="val" style="font-size:42px">≈ 4 смысловых блока</div></div>
+      <div class="card b r" style="--d:5;padding:24px 30px"><div class="lbl">Внимание</div><div class="val" style="font-size:42px">один фокус за раз</div></div>
+      <div class="card b r" style="--d:6;padding:24px 30px"><div class="lbl">Собственные рассуждения</div><div class="val" style="font-size:42px">не удержать без записей</div></div>
+    </div>
+  </div>
+  <aside class="notes">Физическая хрупкость — только часть проблемы. Когнитивная организация человека столь же ограничена. Мы необычайно долго учимся, медленно обрабатываем сложную информацию, удерживаем в рабочей памяти около четырёх блоков и имеем крайне ограниченный ресурс внимания. Большие смысловые конструкции приходится дробить на фрагменты и записывать. Даже собственные рассуждения мы часто не можем воспроизвести без записей.</aside>
+</section>
+
+<!-- A6.4 -->
+<section class="slide" data-bg="brain">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Мышление проходит через <span class="gb">узкое горлышко</span></h2>
+  <div class="r fade" style="--d:2;margin-top:10px">
+    <svg viewBox="0 0 1640 400" width="1640" id="neckSvg">
+      <g id="neckNet"></g>
+      <path d="M560 40 C700 60 800 150 900 178 L1010 178 M560 360 C700 340 800 250 900 222 L1010 222" fill="none" stroke="#8b94a8" stroke-width="2" opacity=".7"/>
+      <line x1="1010" y1="200" x2="1600" y2="200" stroke="#ffb3c9" stroke-width="2" opacity=".5"/>
+      <g font-size="26" fill="#ffd3e0" text-anchor="middle"><text x="1110" y="170">слово</text><text x="1250" y="170">→ причина</text><text x="1410" y="170">→ следствие</text><text x="1550" y="170">→ …</text></g>
+      <g id="neckDots"></g>
+      <text x="270" y="395" font-size="22" fill="#8b94a8" text-anchor="middle">многомерная структура</text>
+      <text x="955" y="270" font-size="22" fill="#8b94a8" text-anchor="middle">внимание и язык</text>
+      <text x="1320" y="260" font-size="22" fill="#8b94a8" text-anchor="middle">последовательная цепочка</text>
+    </svg>
+  </div>
+  <p class="lead r" style="--d:4;margin-top:30px">Мышление последовательно не потому, что мир последователен, а потому, что так устроен наш аппарат.<br><span class="gb">Понимание — не охват структуры, а её реконструкция</span>, с потерями и упрощениями.</p>
+  <aside class="notes">Человеческое мышление последовательно не потому, что мир последователен, а потому, что так устроен наш когнитивный аппарат. Многомерные отношения мы вынуждены превращать в цепочки слов, причин и следствий. Любая сложная конструкция проходит через узкое горлышко внимания и языка. Поэтому понимание — не непосредственный охват структуры, а её последовательная реконструкция, с потерями, упрощениями и ошибками.</aside>
+</section>
+
+<!-- A6.5 -->
+<section class="slide" data-bg="brain">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Интеллект — <span class="gb">социальный инструмент</span></h2>
+  <div class="grid2" style="margin-top:30px;align-items:start">
+    <div class="card b r" style="--d:2"><div class="lbl">Эволюционная задача</div>
+      <div class="val" style="font-size:40px;line-height:1.35">выживание, кооперация и&nbsp;конкуренция в&nbsp;группах из&nbsp;десятков — сотен людей</div>
+      <div class="sub" style="font-size:24px;margin-top:18px">а не постижение устройства Вселенной</div></div>
+    <div class="r" style="--d:3">
+      <div class="lbl" style="font-size:22px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 18px">Отсюда</div>
+      <div class="biasl">
+        <div class="r" style="--d:4">антропоморфизм</div>
+        <div class="r" style="--d:5">поиск намерений и «действующих лиц»</div>
+        <div class="r" style="--d:6">объяснение неизвестного через знакомое</div>
+        <div class="r" style="--d:7">сложные процессы — через простые истории</div>
+      </div>
+    </div>
+  </div>
+  <p class="lead r" style="--d:8;margin-top:40px">Даже абстрактное мышление несёт отпечаток повседневного социального опыта.</p>
+  <aside class="notes">Человеческий интеллект сформировался как социальный инструмент. Его эволюционная задача — не постижение устройства Вселенной, а выживание, взаимодействие, конкуренция и кооперация в небольших сообществах. Отсюда антропоморфизм, склонность искать намерения и действующих субъектов, объяснять неизвестное через знакомое, а сложные процессы — через простые истории. Даже абстрактное мышление несёт отпечаток повседневного социального опыта.</aside>
+</section>
+
+<!-- A6.6 -->
+<section class="slide" data-bg="mix">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Понимание по своей природе <span class="gb">бытовое</span></h2>
+  <p class="lead r" style="--d:2">За пределы интуиции нас выводят только инструменты:</p>
+  <div class="tools">
+    <div class="tool r" style="--d:3"><i></i><b>язык</b></div>
+    <div class="tool r" style="--d:4"><i></i><b>письменность</b></div>
+    <div class="tool r" style="--d:5"><i></i><b>математика</b></div>
+    <div class="tool r" style="--d:6"><i></i><b>формальные системы</b></div>
+    <div class="tool r" style="--d:7"><i></i><b>вычислительные машины</b></div>
+    <div class="tool r" style="--d:8"><i></i><b>институты науки</b></div>
+  </div>
+  <p class="r gg" style="--d:9;font-size:44px;font-weight:300;line-height:1.35;margin-top:70px;max-width:1500px">Наука возможна не потому, что ограничений нет, а потому, что мы научились их обходить.</p>
+  <aside class="notes">Поэтому человеческое понимание в основе своей бытовое. Это не значит, что человек не способен создавать математику, физику или философию. Но для работы с конструкциями за пределами непосредственной интуиции ему нужны специальные языки, формальные системы, вычислительные машины и коллективные институты знания. Наука стала возможной не благодаря отсутствию когнитивных ограничений, а благодаря инструментам, которые позволяют частично их обходить.</aside>
+</section>
+
+<!-- A6.7 -->
+<section class="slide" data-bg="mix">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Коллективный интеллект: <span class="gc">усиливает</span> и <span class="gb">ограничивает</span></h2>
+  <div class="cols2">
+    <div class="card c r" style="--d:2"><div class="lbl tc">Усиливает</div><ul>
+      <li>общая память</li><li>распределённое знание</li><li>передача опыта между поколениями</li></ul></div>
+    <div class="card b r" style="--d:3"><div class="lbl tb">Ограничивает</div><ul>
+      <li>авторитеты</li><li>конформизм</li><li>конкуренция интерпретаций</li><li>необходимость согласовывать понимание</li></ul></div>
+  </div>
+  <p class="lead r" style="--d:4;margin-top:44px">Но каждая новая идея всё равно проходит через <span class="gb">одну человеческую голову</span>.</p>
+  <aside class="notes">Коллективный интеллект сильно расширяет возможности одного человека, но не отменяет биологического основания мышления. У общества есть память, распределённое знание, механизмы передачи опыта. Однако каждая новая идея всё равно проходит через ограниченные способности отдельных людей. А социальная природа мышления порождает свои ограничения: авторитеты, конформизм, конкуренцию интерпретаций, необходимость согласовывать понимание. Общество не только усиливает интеллект, но и ограничивает пространство мысли.</aside>
+</section>
+
+<!-- A6.8 -->
+<section class="slide" data-bg="mix">
+  <div class="kicker r">Акт 6 · Биологическая хрупкость</div>
+  <h2 class="r" style="--d:1">Мы строим то, что <span class="gb">не можем удержать в голове</span></h2>
+  <div class="spot r fade" style="--d:2"><div class="spot-net" id="spotNet"></div><div class="spot-mask"></div><div class="spot-lbl">светлое пятно — то, что умещается в одну голову</div></div>
+  <p class="lead r" style="--d:3;margin-top:36px">Наука, технологии и накопленное знание давно превысили ёмкость одного человека. Мы понимаем их <span class="gb">лишь локально</span> — через модели, интерфейсы и разделение труда.</p>
+  <aside class="notes">Отсюда фундаментальное противоречие. Человек способен создавать смысловые конструкции, которые уже не способен целиком удержать в собственном сознании. Современная наука, технологические системы и накопленное знание давно превысили когнитивную ёмкость отдельного человека. Мы понимаем их лишь локально — через модели, интерфейсы и разделение труда. Целое всё чаще существует вне индивидуального понимания.</aside>
+</section>
+
+<!-- A6.9 -->
+<section class="slide" data-bg="chip">
+  <div class="kicker r">Акт 6 · Финал</div>
+  <h2 class="r" style="--d:1">Интеллект выходит за пределы организма</h2>
+  <div class="carriers">
+    <div class="car r" style="--d:2;--c:#ff8fb3"><i></i><b>мозг</b></div>
+    <div class="car r" style="--d:3;--c:#e8a4d0"><i></i><b>письменность</b></div>
+    <div class="car r" style="--d:4;--c:#c3b4f0"><i></i><b>математика</b></div>
+    <div class="car r" style="--d:5;--c:#9cc8ff"><i></i><b>вычислительная техника</b></div>
+    <div class="car r" style="--d:6;--c:#6fd8ff"><i></i><b>искусственный интеллект</b></div>
+  </div>
+  <p class="small r" style="--d:7;margin-top:30px;font-size:26px">Эволюция оптимизирует организмы для размножения, а не для неограниченного познания.</p>
+  <p class="r" style="--d:8;font-size:50px;font-weight:250;line-height:1.3;margin-top:60px;max-width:1600px">Биология дала начало интеллекту, но не определяет его границ.<br><span class="gc" style="font-weight:400">Биологический человек — не конечная форма интеллекта, а одна из ранних форм его носителя.</span></p>
+  <aside class="notes">Биологическая эволюция не обещает устранить эти ограничения: она оптимизирует организмы для воспроизводства, а не для неограниченного познания. Поэтому нет оснований ожидать, что интеллект навсегда останется связан с биологическим носителем. Письменность, математика, вычислительная техника и искусственный интеллект — последовательные этапы вынесения когнитивных функций за пределы организма. Возможно, главное проявление биологической хрупкости в том, что человек породил формы организации знания, превосходящие его собственное мышление. Биология дала начало интеллекту, но не обязательно определяет его границы. И биологический человек может оказаться не конечной формой интеллекта, а одной из ранних форм его носителя.</aside>
 </section>
 
 <!-- 22 -->
@@ -682,6 +876,28 @@ addEventListener('resize', fit); fit();
 document.querySelectorAll('[data-cube]').forEach(c => { for (let i=0;i<6;i++){ const f=document.createElement('div'); f.className='f'; c.appendChild(f);} });
 /* die stack */
 (() => { const st = document.getElementById('stack'); for (let i=0;i<18;i++){ const d=document.createElement('div'); d.className='die'; d.style.setProperty('--i', i); st.appendChild(d);} })();
+/* act 6 graphics: thought bottleneck + knowledge spotlight */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const net = (n, x0, x1, y0, y1, k) => { const P = []; for (let i=0;i<n;i++) P.push([x0+Math.random()*(x1-x0), y0+Math.random()*(y1-y0)]);
+    const E = []; P.forEach((p,i) => { P.map((q,j)=>[j,(p[0]-q[0])**2+(p[1]-q[1])**2]).filter(a=>a[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,k).forEach(([j]) => { if (i<j) E.push([i,j]); }); });
+    return {P, E}; };
+  const g = document.getElementById('neckNet'), dots = document.getElementById('neckDots');
+  if (g) { const {P, E} = net(24, 40, 520, 30, 360, 3);
+    E.forEach(([i,j]) => g.appendChild(el('line', {x1:P[i][0], y1:P[i][1], x2:P[j][0], y2:P[j][1], stroke:'#ff8fb3', 'stroke-opacity':.35, 'stroke-width':1.5})));
+    P.forEach(p => g.appendChild(el('circle', {cx:p[0], cy:p[1], r:6, fill:'#ff8fb3'})));
+    for (let d=0; d<10; d++) { const p = P[(Math.random()*P.length)|0];
+      const c = el('circle', {r:7, fill:'#fff', opacity:.9});
+      const m = el('animateMotion', {dur:'4.5s', begin:(d*0.45)+'s', repeatCount:'indefinite', path:`M${p[0]},${p[1]} C680,${p[1]} 820,200 900,200 L1600,200`});
+      c.appendChild(m); dots.appendChild(c); } }
+  const s = document.getElementById('spotNet');
+  if (s) { const svg = el('svg', {viewBox:'0 0 1640 470', width:'100%', height:'100%', preserveAspectRatio:'none'});
+    const {P, E} = net(170, 20, 1620, 20, 450, 2);
+    E.forEach(([i,j]) => svg.appendChild(el('line', {x1:P[i][0], y1:P[i][1], x2:P[j][0], y2:P[j][1], stroke:'#6fd8ff', 'stroke-opacity':.45, 'stroke-width':1.3})));
+    P.forEach((p,i) => svg.appendChild(el('circle', {cx:p[0], cy:p[1], r: i%7===0 ? 7 : 4, fill: i%5===0 ? '#ff8fb3' : '#9fe6ff'})));
+    s.appendChild(svg); }
+})();
 
 /* ================= background: neurons ↔ chip grid ================= */
 const BG = (() => {
